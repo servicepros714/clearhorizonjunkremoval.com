@@ -1,0 +1,369 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--sand);
+}
+
+/* ---- Minimal header: logo + phone only ---- */
+.miniHeader {
+  background: var(--foam);
+  border-bottom: 4px solid var(--deep-navy);
+  padding: 12px 0;
+}
+
+.miniHeaderInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brandLogo {
+  height: 52px;
+  width: auto;
+  border-radius: 50%;
+}
+
+.phone {
+  font-family: var(--font-display);
+  color: var(--deep-navy);
+  font-size: 1rem;
+}
+
+/* ---- Main / layout ---- */
+.main {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 44px 20px 60px;
+}
+
+.container {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Trust badge: icon circle, above the card ---- */
+.trustBadge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  align-self: center;
+  margin-bottom: 22px;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.4px;
+  color: var(--ink);
+}
+
+.trustIcon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--deep-navy);
+  color: var(--foam);
+  border: 2px solid var(--ink);
+  font-size: 0.8rem;
+}
+
+/* ---- Step progress bar (accessible) ---- */
+.progressWrap {
+  margin-bottom: 30px;
+}
+
+.progressBar {
+  display: flex;
+  gap: 6px;
+}
+
+.progressSeg {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--sand-dim);
+  border: 1px solid var(--ink);
+}
+
+.progressSegActive {
+  background: var(--coral);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- Outer wizard card: flat, page-integrated, no shadow/border/bg ---- */
+.wizardCard {
+  display: flex;
+  flex-direction: column;
+  min-height: 420px;
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+.stepBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.stepTitle {
+  font-size: 1.9rem;
+  color: var(--deep-navy);
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.stepSub {
+  color: var(--ink);
+  font-size: 0.95rem;
+  margin-bottom: 26px;
+  text-align: center;
+}
+
+/* ---- Option cards: side-by-side, no stacking breakpoint ---- */
+.optionRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  align-items: stretch;
+}
+
+.junkGrid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.wizardOption {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  background: var(--foam);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  padding: 16px 14px;
+  min-height: 96px;
+  min-width: 0;
+  font-family: var(--font-body);
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+.wizardOption:hover {
+  transform: translate(-1px, -1px);
+}
+
+.wizardOptionSelected {
+  border-color: var(--deep-navy);
+  background: var(--sand);
+  box-shadow: 3px 3px 0 var(--deep-navy);
+}
+
+.wizardOptionTop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkbox {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 2px solid var(--ink);
+  background: var(--foam);
+  color: var(--foam);
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkboxChecked {
+  background: var(--coral);
+  border-color: var(--coral);
+}
+
+.optionLabel {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: var(--ink);
+}
+
+.optionSublabel {
+  font-size: 0.75rem;
+  color: var(--ink);
+  opacity: 0.75;
+  line-height: 1.3;
+}
+
+.tripFeeNotice {
+  margin-top: 18px;
+  padding: 16px 18px;
+  background: var(--foam);
+  border: 2px solid var(--coral);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-size: 0.92rem;
+  text-align: left;
+  animation: fadeIn 0.35s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Step 3 form ---- */
+.formFields {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: var(--deep-navy);
+}
+
+.input, .textarea {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 13px 14px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  background: var(--foam);
+  color: var(--ink);
+}
+
+.input:focus, .textarea:focus {
+  outline: 3px solid var(--coral);
+  outline-offset: 1px;
+}
+
+.textarea {
+  resize: vertical;
+}
+
+/* ---- Footer nav: pinned to bottom of card ---- */
+.wizardCardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 30px;
+}
+
+.backBtn {
+  background: none;
+  border: none;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.4px;
+  color: var(--ink);
+  padding: 10px 4px;
+}
+
+.backBtn:hover {
+  color: var(--coral);
+}
+
+.nextBtn {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  font-size: 0.95rem;
+  background: var(--coral);
+  color: var(--foam);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  padding: 14px 32px;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.15s ease;
+}
+
+.nextBtn:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+}
+
+.nextBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---- Confirmation ---- */
+.confirm {
+  text-align: center;
+  padding: 30px 0;
+}
+
+.confirmTitle {
+  font-size: 1.9rem;
+  color: var(--deep-navy);
+  margin-bottom: 14px;
+}
+
+.confirmText {
+  color: var(--ink);
+  margin-bottom: 26px;
+  max-width: 44ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Wizard cards (Step 1 & 2) stay side-by-side on mobile, never fully stacked.
+   Step 2 drops to a 2x2 grid on mobile so each card has room to breathe
+   and the sublabel stays visible — a cramped 4-across row was tried and
+   corrected. */
+@media (max-width: 560px) {
+  .main {
+    padding-top: 28px;
+  }
+  .stepTitle {
+    font-size: 1.4rem;
+  }
+  .optionRow {
+    gap: 10px;
+  }
+  .junkGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wizardOption {
+    padding: 14px 12px;
+    min-height: 84px;
+  }
+  .optionLabel {
+    font-size: 0.8rem;
+  }
+  .optionSublabel {
+    font-size: 0.7rem;
+  }
+  .nextBtn {
+    padding: 12px 22px;
+    font-size: 0.85rem;
+  }
+}

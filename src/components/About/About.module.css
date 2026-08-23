@@ -1,0 +1,29 @@
+.section {
+  background: var(--night-navy);
+  padding: 100px 0;
+}
+
+.inner {
+  max-width: 700px;
+  text-align: center;
+  margin: 0 auto;
+}
+
+.heading {
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  margin-top: 12px;
+  color: var(--foam);
+}
+
+.body {
+  margin-top: 22px;
+  color: rgba(251, 246, 236, 0.82);
+  font-size: 1.04rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 560px) {
+  .section {
+    padding: 72px 0;
+  }
+}
